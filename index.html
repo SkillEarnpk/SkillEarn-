@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillEarn</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#1f2937;
+}
+
+header{
+background:#2563eb;
+color:white;
+padding:25px 15px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+font-size:34px;
+}
+
+header p{
+margin:8px 0;
+}
+
+.container{
+width:92%;
+max-width:850px;
+margin:20px auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.hidden{
+display:none;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:13px;
+margin:7px 0 12px;
+border:1px solid #d1d5db;
+border-radius:9px;
+font-size:15px;
+}
+
+textarea{
+min-height:100px;
+}
+
+button{
+border:none;
+border-radius:9px;
+padding:12px 16px;
+margin:5px 3px;
+background:#2563eb;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+.success{
+background:#16a34a;
+}
+
+.danger{
+background:#dc2626;
+}
+
+.dark{
+background:#111827;
+}
+
+.nav{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+}
+
+.hero{
+text-align:center;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.category{
+background:#eff6ff;
+border-radius:12px;
+padding:18px;
+text-align:center;
+font-weight:bold;
+cursor:pointer;
+}
+
+.job-card{
+border:1px solid #e5e7eb;
+border-radius:12px;
+padding:15px;
+margin:12px 0;
+}
+
+.job-card h3{
+color:#2563eb;
+margin-top:0;
+}
+
+.badge{
+display:inline-block;
+background:#e0ecff;
+color:#2563eb;
+padding:5px 9px;
+border-radius:20px;
+font-size:13px;
+margin-top:5px;
+}
+
+.status{
+display:inline-block;
+padding:7px 12px;
+border-radius:20px;
+background:#fef3c7;
+color:#92400e;
+font-weight:bold;
+margin-top:8px;
+}
+
+.review-card{
+border:1px solid #e5e7eb;
+border-radius:12px;
+padding:15px;
+margin:12px 0;
+}
+
+.notification-card{
+border-left:5px solid #2563eb;
+background:#eff6ff;
+border-radius:10px;
+padding:15px;
+margin:10px 0;
+}
+
+#message{
+display:none;
+background:#e8f1ff;
+padding:12px;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+.job-id{
+font-size:12px;
+color:#6b7280;
+word-break:break-all;
+margin:8px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>SkillEarn</h1>
+
+<p>
+Find Jobs • Hire Freelancers • Earn Online
+</p>
+
+</header>
+
+<div class="container">
+
+<div id="message"></div>
+
+
+<!-- AUTH -->
+
+<div id="authCard" class="card">
+
+<h2>Create Account</h2>
+
+<input
+type="email"
+id="email"
+placeholder="Email">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+<button onclick="signUp()">
+Sign Up
+</button>
+
+<hr>
+
+<h2>Login</h2>
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password">
+
+<button onclick="login()">
+Login
+</button>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+
+<h2>
+Welcome 👋
+</h2>
+
+<p>
+Logged in as:
+<strong id="userEmail"></strong>
+</p>
+
+<div class="nav">
+
+<button onclick="showHome()">
+🏠 Home
+</button>
+
+<button onclick="showJobs()">
+🔎 Find Jobs
+</button>
+
+<button onclick="showPostJob()">
+➕ Post a Job
+</button>
+
+<button onclick="showApplications()">
+📋 My Applications
+</button>
+
+<button onclick="showPostedJobs()">
+💼 My Posted Jobs
+</button>
+
+<button onclick="showApplicants()">
+👥 My Applicants
+</button>
+
+<button onclick="showProfile()">
+👤 My Profile
+</button>
+
+<button onclick="showReviews()">
+⭐ Reviews
+</button>
+
+<button onclick="showNotifications()">
+🔔 Notifications
+</button>
+
+<button
+class="danger"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- HOME -->
+
+<div id="homeSection">
+
+<div class="card hero">
+
+<h2>
+Find Your Next Opportunity 🚀
+</h2>
+
+<p>
+Connect with clients, find jobs and earn with your skills.
+</p>
+
+<button onclick="showJobs()">
+Find Jobs
+</button>
+
+<button onclick="showPostJob()">
+Post a Job
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Job Categories 📂
+</h2>
+
+<div class="category-grid">
+
+<div
+class="category"
+onclick="searchCategory('Web Development')">
+
+💻 Web Development
+
+</div>
+
+<div
+class="category"
+onclick="searchCategory('Graphic Design')">
+
+🎨 Graphic Design
+
+</div>
+
+<div
+class="category"
+onclick="searchCategory('Writing')">
+
+✍️ Writing
+
+</div>
+
+<div
+class="category"
+onclick="searchCategory('Digital Marketing')">
+
+📱 Digital Marketing
+
+</div>
+
+<div
+class="category"
+onclick="searchCategory('Video Editing')">
+
+🎬 Video Editing
+
+</div>
+
+<div
+class="category"
+onclick="searchCategory('Chemistry')">
+
+🧪 Chemistry
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Featured Jobs ⭐
+</h2>
+
+<div id="featuredJobs">
+Loading...
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FIND JOBS -->
+
+<div
+id="jobsSection"
+class="card hidden">
+
+<h2>
+Available Jobs 🔎
+</h2>
+
+<input
+type="text"
+id="jobSearch"
+placeholder="Search jobs..."
+oninput="searchJobs()">
+
+<div id="jobsList">
+Loading jobs...
+</div>
+
+</div>
+
+
+<!-- JOB DETAILS -->
+
+<div
+id="jobDetailsSection"
+class="card hidden">
+
+<h2>
+Job Details 📄
+</h2>
+
+<div id="jobDetails">
+Loading...
+</div>
+
+</div>
+
+
+<!-- POST JOB -->
+
+<div
+id="postJobSection"
+class="card hidden">
+
+<h2>
+Post a Job 💼
+</h2>
+
+<input
+type="text"
+id="jobTitle"
+placeholder="Job title">
+
+<textarea
+id="jobDescription"
+placeholder="Describe the job"></textarea>
+
+<input
+type="number"
+id="jobBudget"
+placeholder="Budget">
+
+<select id="jobCategory">
+
+<option value="">
+Select Category
+</option>
+
+<option value="Web Development">
+Web Development
+</option>
+
+<option value="Graphic Design">
+Graphic Design
+</option>
+
+<option value="Writing">
+Writing
+</option>
+
+<option value="Digital Marketing">
+Digital Marketing
+</option>
+
+<option value="Video Editing">
+Video Editing
+</option>
+
+<option value="Chemistry">
+Chemistry
+</option>
+
+</select>
+
+<button onclick="postJob()">
+Post Job
+</button>
+
+</div>
+
+
+<!-- PROFILE -->
+
+<div
+id="profileSection"
+class="card hidden">
+
+<h2>
+👤 My Profile
+</h2>
+
+<input
+type="text"
+id="profileName"
+placeholder="Full Name">
+
+<textarea
+id="profileBio"
+placeholder="Tell clients about yourself"></textarea>
+
+<input
+type="text"
+id="profileSkills"
+placeholder="Skills">
+
+<input
+type="text"
+id="profileLocation"
+placeholder="Location">
+
+<input
+type="text"
+id="profileContact"
+placeholder="Contact">
+
+<button onclick="saveProfile()">
+💾 Save Profile
+</button>
+
+</div>
+
+
+<!-- REVIEWS -->
+
+<div
+id="reviewsSection"
+class="card hidden">
+
+<h2>
+⭐ Ratings & Reviews
+</h2>
+
+<input
+type="email"
+id="revieweeEmail"
+placeholder="Reviewee Email">
+
+<select id="reviewRating">
+
+<option value="">
+Select Rating
+</option>
+
+<option value="5">
+⭐⭐⭐⭐⭐ — 5
+</option>
+
+<option value="4">
+⭐⭐⭐⭐ — 4
+</option>
+
+<option value="3">
+⭐⭐⭐ — 3
+</option>
+
+<option value="2">
+⭐⭐ — 2
+</option>
+
+<option value="1">
+⭐ — 1
+</option>
+
+</select>
+
+<textarea
+id="reviewText"
+placeholder="Write your review"></textarea>
+
+<button
+class="success"
+onclick="submitReview()">
+
+⭐ Submit Review
+
+</button>
+
+<hr>
+
+<div id="reviewsList">
+Loading reviews...
+</div>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+
+<div
+id="notificationsSection"
+class="card hidden">
+
+<h2>
+🔔 Notifications
+</h2>
+
+<div id="notificationsList">
+Loading notifications...
+</div>
+
+</div>
+
+
+<!-- APPLICATIONS -->
+
+<div
+id="applicationsSection"
+class="card hidden">
+
+<h2>
+📋 My Applications
+</h2>
+
+<div id="applicationsList">
+Loading...
+</div>
+
+</div>
+
+
+<!-- POSTED JOBS -->
+
+<div
+id="postedJobsSection"
+class="card hidden">
+
+<h2>
+💼 My Posted Jobs
+</h2>
+
+<div id="postedJobsList">
+Loading...
+</div>
+
+</div>
+
+
+<!-- APPLICANTS -->
+
+<div
+id="applicantsSection"
+class="card hidden">
+
+<h2>
+👥 My Applicants
+</h2>
+
+<div id="applicantsList">
+Loading...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+
+<script>
+
+/* SUPABASE */
+
+const SUPABASE_URL =
+"https://hrqlwbffmdksslpsedjh.supabase.co";
+
+/*
+PASTE YOUR SUPABASE PUBLISHABLE KEY
+BETWEEN THE QUOTES BELOW
+*/
+
+const SUPABASE_KEY =
+"sb_publishable_33oQJrd2l12i382Q_25uUQ_qObVSzlt";
+
+
+const client =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+
+/* MESSAGE */
+
+function showMessage(text){
+
+const box =
+document.getElementById("message");
+
+box.textContent=text;
+
+box.style.display="block";
+
+}
+
+
+/* HIDE ALL SECTIONS */
+
+function hideSections(){
+
+const sections=[
+
+"homeSection",
+"jobsSection",
+"jobDetailsSection",
+"postJobSection",
+"profileSection",
+"reviewsSection",
+"notificationsSection",
+"applicationsSection",
+"postedJobsSection",
+"applicantsSection"
+
+];
+
+sections.forEach(function(id){
+
+document
+.getElementById(id)
+.classList.add("hidden");
+
+});
+
+}
+
+
+/* SIGN UP */
+
+async function signUp(){
+
+const email =
+document
+.getElementById("email")
+.value
+.trim();
+
+const password =
+document
+.getElementById("password")
+.value;
+
+if(!email || !password){
+
+showMessage(
+"Email aur password likhein."
+);
+
+return;
+
+}
+
+const {error} =
+await client.auth.signUp({
+
+email:email,
+
+password:password
+
+});
+
+if(error){
+
+showMessage(
+"Sign Up error: "+
+error.message
+);
+
+return;
+
+}
+
+showMessage(
+"Account created! Email confirm karein."
+);
+
+}
+
+
+/* LOGIN */
+
+async function login(){
+
+const email =
+document
+.getElementById("loginEmail")
+.value
+.trim();
+
+const password =
+document
+.getElementById("loginPassword")
+.value;
+
+if(!email || !password){
+
+showMessage(
+"Email aur password likhein."
+);
+
+return;
+
+}
+
+const {data,error} =
+await client.auth.signInWithPassword({
+
+email:email,
+
+password:password
+
+});
+
+if(error){
+
+showMessage(
+"Login error: "+
+error.message
+);
+
+return;
+
+}
+
+document
+.getElementById("authCard")
+.classList.add("hidden");
+
+document
+.getElementById("dashboard")
+.classList.remove("hidden");
+
+document
+.getElementById("userEmail")
+.textContent=data.user.email;
+
+showHome();
+
+}
+
+
+/* HOME */
+
+async function showHome(){
+
+hideSections();
+
+document
+.getElementById("homeSection")
+.classList.remove("hidden");
+
+await loadFeaturedJobs();
+
+}
+
+
+/* FEATURED JOBS */
+
+async function loadFeaturedJobs(){
+
+const box =
+document
+.getElementById("featuredJobs");
+
+box.textContent="Loading...";
+
+const {data,error} =
+await client
+.from("jobs")
+.select("*")
+.limit(5);
+
+if(error){
+
+box.textContent=
+"Error: "+
+error.message;
+
+return;
+
+}
+
+if(!data || data.length===0){
+
+box.textContent=
+"Abhi koi job nahi hai.";
+
+return;
+
+}
+
+box.innerHTML="";
+
+data.forEach(function(job){
+
+const div =
+document.createElement("div");
+
+div.className="job-card";
+
+div.innerHTML=`
+
+<h3>
+${job.title || "Untitled Job"}
+</h3>
+
+<p>
+${job.description || ""}
+</p>
+
+<p class="job-id">
+Job ID: ${job.id}
+</p>
+
+<span class="badge">
+${job.category || "Other"}
+</span>
+
+<span class="badge">
+Budget: $${job.budget || 0}
+</span>
+
+<br>
+
+<button
+onclick="showJobDetails('${job.id}')">
+
+View Details
+
+</button>
+
+`;
+
+box.appendChild(div);
+
+});
+
+}
+
+
+/* FIND JOBS */
+
+async function showJobs(){
+
+hideSections();
+
+document
+.getElementById("jobsSection")
+.classList.remove("hidden");
+
+document
+.getElementById("jobSearch")
+.value="";
+
+await loadJobs("");
+
+}
+
+
+/* LOAD JOBS */
+
+async function loadJobs(searchText){
+
+const list =
+document
+.getElementById("jobsList");
+
+list.textContent=
+"Loading jobs...";
+
+const {data,error} =
+await client
+.from("jobs")
+.select("*");
+
+if(error){
+
+list.textContent=
+"Error: "+
+error.message;
+
+return;
+
+}
+
+let jobs=data || [];
+
+if(searchText.trim()!==""){
+
+const search=
+searchText
+.toLowerCase();
+
+jobs=
+jobs.filter(function(job){
+
+return(
+
+String(job.title || "")
+.toLowerCase()
+.includes(search)
+
+||
+
+String(job.description || "")
+.toLowerCase()
+.includes(search)
+
+||
+
+String(job.category || "")
+.toLowerCase()
+.includes(search)
+
+);
+
+});
+
+}
+
+if(jobs.length===0){
+
+list.textContent=
+"No matching jobs found.";
+
+return;
+
+}
+
+list.innerHTML="";
+
+
+jobs.forEach(function(job){
+
+const card =
+document.createElement("div");
+
+card.className="job-card";
+
+
+/*
+IMPORTANT:
+JOB ID IS SHOWN HERE
+*/
+
+card.innerHTML=`
+
+<h3>
+${job.title || "Untitled Job"}
+</h3>
+
+<p>
+${job.description || ""}
+</p>
+
+<p class="job-id">
+Job ID: ${job.id}
+</p>
+
+<span class="badge">
+${job.category || "Other"}
+</span>
+
+<span class="badge">
+Budget: $${job.budget || 0}
+</span>
+
+<br>
+
+<button
+onclick="showJobDetails('${job.id}')">
+
+View Details
+
+</button>
+
+`;
+
+
+list.appendChild(card);
+
+});
+
+}
+
+
+/* CATEGORY */
+
+function searchCategory(category){
+
+hideSections();
+
+document
+.getElementById("jobsSection")
+.classList.remove("hidden");
+
+document
+.getElementById("jobSearch")
+.value=category;
+
+loadJobs(category);
+
+}
+
+
+/* SEARCH */
+
+function searchJobs(){
+
+const search=
+document
+.getElementById("jobSearch")
+.value;
+
+loadJobs(search);
+
+}
+
+
+/* JOB DETAILS */
+
+async function showJobDetails(jobId){
+
+hideSections();
+
+document
+.getElementById("jobDetailsSection")
+.classList.remove("hidden");
+
+const box =
+document
+.getElementById("jobDetails");
+
+box.textContent=
+"Loading job details...";
+
+
+if(!jobId){
+
+box.textContent=
+"ERROR: Job ID missing.";
+
+return;
+
+}
+
+
+/*
+Use the exact ID from the button.
+*/
+
+const {data,error} =
+await client
+.from("jobs")
+.select("*")
+.eq("id",jobId)
+.maybeSingle();
+
+
+if(error){
+
+box.textContent=
+"ERROR: "+
+error.message;
+
+return;
+
+}
+
+
+if(!data){
+
+box.innerHTML=`
+
+<p>
+<strong>Job not found.</strong>
+</p>
+
+<p>
+Job ID:
+${jobId}
+</p>
+
+<button
+onclick="showJobs()">
+
+Back to Jobs
+
+</button>
+
+`;
+
+return;
+
+}
+
+
+box.innerHTML=`
+
+<h1>
+${data.title || "Untitled Job"}
+</h1>
+
+<p>
+${data.description || "No description available."}
+</p>
+
+<p>
+<strong>Job ID:</strong>
+${data.id}
+</p>
+
+<p>
+<strong>Budget:</strong>
+$${data.budget || 0}
+</p>
+
+<p>
+<strong>Category:</strong>
+${data.category || "Other"}
+</p>
+
+<button
+onclick="applyForJob('${data.id}')">
+
+Apply Now
+
+</button>
+
+<button
+class="dark"
+onclick="showJobs()">
+
+Back to Jobs
+
+</button>
+
+`;
+
+}
+
+
+/* APPLY */
+
+async function applyForJob(jobId){
+
+const {data:userData,error:userError} =
+await client.auth.getUser();
+
+if(userError || !userData.user){
+
+showMessage(
+"Pehle Login karein."
+);
+
+return;
+
+}
+
+const user=
+userData.user;
+
+
+if(!jobId){
+
+showMessage(
+"Job ID missing."
+);
+
+return;
+
+}
+
+
+/* CHECK EXISTING APPLICATION */
+
+const {data:existing,error:checkError} =
+await client
+.from("applications")
+.select("id")
+.eq("job_id",String(jobId))
+.eq("applicant_email",user.email);
+
+
+if(checkError){
+
+showMessage(
+"Application check error: "+
+checkError.message
+);
+
+return;
+
+}
+
+
+if(existing && existing.length>0){
+
+showMessage(
+"Aap is job par pehle hi apply kar chuke hain."
+);
+
+return;
+
+}
+
+
+/* INSERT APPLICATION */
+
+const {error} =
+await client
+.from("applications")
+.insert([{
+
+job_id:String(jobId),
+
+applicant_email:user.email,
+
+status:"Pending",
+
+created_at:
+new Date().toISOString()
+
+}]);
+
+
+if(error){
+
+showMessage(
+"Application error: "+
+error.message
+);
+
+return;
+
+}
+
+
+showMessage(
+"Application submitted! Status: Pending 🟡"
+);
+
+}
+
+
+/* POST JOB */
+
+function showPostJob(){
+
+hideSections();
+
+document
+.getElementById("postJobSection")
+.classList
+.remove("hidden");
+
+}
+
+
+async function postJob(){
+
+const title=
+document
+.getElementById("jobTitle")
+.value
+.trim();
+
+const description=
+document
+.getElementById("jobDescription")
+.value
+.trim();
+
+const budget=
+document
+.getElementById("jobBudget")
+.value;
+
+const category=
+document
+.getElementById("jobCategory")
+.value;
+
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+showMessage(
+"Pehle Login karein."
+);
+
+return;
+
+}
+
+
+if(
+!title ||
+!description ||
+!budget ||
+!category
+){
+
+showMessage(
+"Sab fields fill karein."
+);
+
+return;
+
+}
+
+
+const {error} =
+await client
+.from("jobs")
+.insert([{
+
+title:title,
+
+description:description,
+
+budget:Number(budget),
+
+category:category,
+
+owner_email:userData.user.email
+
+}]);
+
+
+if(error){
+
+showMessage(
+"Job error: "+
+error.message
+);
+
+return;
+
+}
+
+
+showMessage(
+"Job successfully posted! 🎉"
+);
+
+
+document
+.getElementById("jobTitle")
+.value="";
+
+document
+.getElementById("jobDescription")
+.value="";
+
+document
+.getElementById("jobBudget")
+.value="";
+
+document
+.getElementById("jobCategory")
+.value="";
+
+}
+
+
+/* PROFILE */
+
+async function showProfile(){
+
+hideSections();
+
+document
+.getElementById("profileSection")
+.classList
+.remove("hidden");
+
+
+const {data:userData,error:userError} =
+await client.auth.getUser();
+
+
+if(userError || !userData.user){
+
+showMessage(
+"Please login first."
+);
+
+return;
+
+}
+
+
+const user=
+userData.user;
+
+
+document
+.getElementById("profileContact")
+.value=user.email;
+
+
+const {data,error} =
+await client
+.from("profiles")
+.select("*")
+.eq("id",user.id)
+.maybeSingle();
+
+
+if(error){
+
+showMessage(
+"Profile load error: "+
+error.message
+);
+
+return;
+
+}
+
+
+if(data){
+
+document
+.getElementById("profileName")
+.value=data.full_name || "";
+
+document
+.getElementById("profileBio")
+.value=data.bio || "";
+
+document
+.getElementById("profileSkills")
+.value=data.skills || "";
+
+document
+.getElementById("profileLocation")
+.value=data.location || "";
+
+document
+.getElementById("profileContact")
+.value=
+data.contact || user.email;
+
+}
+
+}
+
+
+/* SAVE PROFILE */
+
+async function saveProfile(){
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+showMessage(
+"Please login first."
+);
+
+return;
+
+}
+
+
+const user=
+userData.user;
+
+
+const profile={
+
+id:user.id,
+
+full_name:
+document
+.getElementById("profileName")
+.value
+.trim(),
+
+bio:
+document
+.getElementById("profileBio")
+.value
+.trim(),
+
+skills:
+document
+.getElementById("profileSkills")
+.value
+.trim(),
+
+location:
+document
+.getElementById("profileLocation")
+.value
+.trim(),
+
+contact:
+document
+.getElementById("profileContact")
+.value
+.trim()
+
+};
+
+
+if(!profile.full_name){
+
+showMessage(
+"Please enter your full name."
+);
+
+return;
+
+}
+
+
+const {data:existing,error:checkError} =
+await client
+.from("profiles")
+.select("id")
+.eq("id",user.id)
+.maybeSingle();
+
+
+if(checkError){
+
+showMessage(
+"Profile check error: "+
+checkError.message
+);
+
+return;
+
+}
+
+
+let saveError;
+
+
+if(existing){
+
+const result=
+await client
+.from("profiles")
+.update(profile)
+.eq("id",user.id);
+
+saveError=result.error;
+
+}else{
+
+const result=
+await client
+.from("profiles")
+.insert([profile]);
+
+saveError=result.error;
+
+}
+
+
+if(saveError){
+
+showMessage(
+"Profile save error: "+
+saveError.message
+);
+
+return;
+
+}
+
+
+showMessage(
+"Profile saved successfully! ✅"
+);
+
+}
+
+
+/* REVIEWS */
+
+async function showReviews(){
+
+hideSections();
+
+document
+.getElementById("reviewsSection")
+.classList
+.remove("hidden");
+
+await loadReviews();
+
+}
+
+
+async function loadReviews(){
+
+const list=
+document
+.getElementById("reviewsList");
+
+list.textContent=
+"Loading reviews...";
+
+
+const {data,error} =
+await client
+.from("reviews")
+.select("*")
+.order(
+"created_at",
+{ascending:false}
+);
+
+
+if(error){
+
+list.textContent=
+"Review load error: "+
+error.message;
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+list.textContent=
+"Abhi koi review nahi hai.";
+
+return;
+
+}
+
+
+list.innerHTML="";
+
+
+data.forEach(function(item){
+
+const div=
+document.createElement("div");
+
+div.className=
+"review-card";
+
+
+const rating=
+Number(item.rating)||0;
+
+
+div.innerHTML=`
+
+<p>
+<strong>
+${"⭐".repeat(rating)}
+</strong>
+(${rating}/5)
+</p>
+
+<p>
+<strong>Reviewee:</strong>
+${item.reviewee_email || ""}
+</p>
+
+<p>
+${item.review || ""}
+</p>
+
+<p>
+<small>
+By:
+${item.reviewer_email || ""}
+</small>
+</p>
+
+`;
+
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* SUBMIT REVIEW */
+
+async function submitReview(){
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+showMessage(
+"Please login first."
+);
+
+return;
+
+}
+
+
+const user=
+userData.user;
+
+
+const reviewee=
+document
+.getElementById("revieweeEmail")
+.value
+.trim();
+
+
+const rating=
+Number(
+document
+.getElementById("reviewRating")
+.value
+);
+
+
+const review=
+document
+.getElementById("reviewText")
+.value
+.trim();
+
+
+if(
+!reviewee ||
+!rating ||
+!review
+){
+
+showMessage(
+"Reviewee, rating aur review fill karein."
+);
+
+return;
+
+}
+
+
+const {error} =
+await client
+.from("reviews")
+.insert([{
+
+reviewer_email:user.email,
+
+reviewee_email:reviewee,
+
+rating:rating,
+
+review:review
+
+}]);
+
+
+if(error){
+
+showMessage(
+"Review submit error: "+
+error.message
+);
+
+return;
+
+}
+
+
+showMessage(
+"Review submitted successfully! ⭐"
+);
+
+
+document
+.getElementById("revieweeEmail")
+.value="";
+
+document
+.getElementById("reviewRating")
+.value="";
+
+document
+.getElementById("reviewText")
+.value="";
+
+
+await loadReviews();
+
+}
+
+
+/* NOTIFICATIONS */
+
+async function showNotifications(){
+
+hideSections();
+
+document
+.getElementById("notificationsSection")
+.classList
+.remove("hidden");
+
+await loadNotifications();
+
+}
+
+
+async function loadNotifications(){
+
+const list=
+document
+.getElementById("notificationsList");
+
+list.textContent=
+"Loading notifications...";
+
+
+const {data:userData,error:userError} =
+await client.auth.getUser();
+
+
+if(userError || !userData.user){
+
+list.textContent=
+"Please login first.";
+
+return;
+
+}
+
+
+const email=
+userData.user.email;
+
+
+const {data,error} =
+await client
+.from("notifications")
+.select("*")
+.eq("user_email",email)
+.order(
+"created_at",
+{ascending:false}
+);
+
+
+if(error){
+
+list.textContent=
+"Notification error: "+
+error.message;
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+list.textContent=
+"Abhi koi notification nahi hai 🔔";
+
+return;
+
+}
+
+
+list.innerHTML="";
+
+
+data.forEach(function(notification){
+
+const div=
+document.createElement("div");
+
+div.className=
+"notification-card";
+
+
+div.innerHTML=`
+
+<strong>
+🔔 Notification
+</strong>
+
+<p>
+${notification.message || ""}
+</p>
+
+<small>
+${
+notification.created_at
+?
+new Date(
+notification.created_at
+).toLocaleString()
+:
+""
+}
+</small>
+
+`;
+
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* MY APPLICATIONS */
+
+async function showApplications(){
+
+hideSections();
+
+document
+.getElementById("applicationsSection")
+.classList
+.remove("hidden");
+
+
+const list=
+document
+.getElementById("applicationsList");
+
+list.textContent=
+"Loading...";
+
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+list.textContent=
+"Login required.";
+
+return;
+
+}
+
+
+const {data,error} =
+await client
+.from("applications")
+.select("*")
+.eq(
+"applicant_email",
+userData.user.email
+);
+
+
+if(error){
+
+list.textContent=
+"Error: "+
+error.message;
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+list.textContent=
+"Aapne abhi kisi job par apply nahi kiya.";
+
+return;
+
+}
+
+
+list.innerHTML="";
+
+
+data.forEach(function(app){
+
+const div=
+document.createElement("div");
+
+div.className=
+"job-card";
+
+
+div.innerHTML=`
+
+<p>
+<strong>Job ID:</strong>
+${app.job_id || "Not available"}
+</p>
+
+<p>
+<strong>Status:</strong>
+</p>
+
+<span class="status">
+${app.status || "Pending"}
+</span>
+
+`;
+
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* MY POSTED JOBS */
+
+async function showPostedJobs(){
+
+hideSections();
+
+document
+.getElementById("postedJobsSection")
+.classList
+.remove("hidden");
+
+
+const list=
+document
+.getElementById("postedJobsList");
+
+list.textContent=
+"Loading...";
+
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+list.textContent=
+"Login required.";
+
+return;
+
+}
+
+
+const {data,error} =
+await client
+.from("jobs")
+.select("*")
+.eq(
+"owner_email",
+userData.user.email
+);
+
+
+if(error){
+
+list.textContent=
+"Error: "+
+error.message;
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+list.textContent=
+"Aapne abhi koi job post nahi ki.";
+
+return;
+
+}
+
+
+list.innerHTML="";
+
+
+data.forEach(function(job){
+
+const div=
+document.createElement("div");
+
+div.className=
+"job-card";
+
+
+div.innerHTML=`
+
+<h3>
+${job.title || "Untitled Job"}
+</h3>
+
+<p>
+${job.description || ""}
+</p>
+
+<p class="job-id">
+Job ID: ${job.id}
+</p>
+
+<span class="badge">
+${job.category || "Other"}
+</span>
+
+<span class="badge">
+Budget: $${job.budget || 0}
+</span>
+
+`;
+
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* MY APPLICANTS */
+
+async function showApplicants(){
+
+hideSections();
+
+document
+.getElementById("applicantsSection")
+.classList
+.remove("hidden");
+
+
+const list=
+document
+.getElementById("applicantsList");
+
+list.textContent=
+"Loading applicants...";
+
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+list.textContent=
+"Login required.";
+
+return;
+
+}
+
+
+const ownerEmail=
+userData.user.email;
+
+
+/* GET OWNER JOBS */
+
+const {data:jobs,error:jobError} =
+await client
+.from("jobs")
+.select("id,title")
+.eq(
+"owner_email",
+ownerEmail
+);
+
+
+if(jobError){
+
+list.textContent=
+"Job error: "+
+jobError.message;
+
+return;
+
+}
+
+
+if(!jobs || jobs.length===0){
+
+list.textContent=
+"Aapne abhi koi job post nahi ki.";
+
+return;
+
+}
+
+
+/* GET APPLICATIONS */
+
+const {data:apps,error:appError} =
+await client
+.from("applications")
+.select("*");
+
+
+if(appError){
+
+list.textContent=
+"Application error: "+
+appError.message;
+
+return;
+
+}
+
+
+list.innerHTML="";
+
+
+let found=false;
+
+
+jobs.forEach(function(job){
+
+const applicants=
+(apps || [])
+.filter(function(app){
+
+return String(app.job_id) ===
+String(job.id);
+
+});
+
+
+if(!applicants.length){
+
+return;
+
+}
+
+
+found=true;
+
+
+const heading=
+document.createElement("h3");
+
+heading.textContent=
+job.title;
+
+
+list.appendChild(heading);
+
+
+applicants.forEach(function(app){
+
+const div=
+document.createElement("div");
+
+div.className=
+"job-card";
+
+
+div.innerHTML=`
+
+<p>
+<strong>Applicant:</strong>
+${app.applicant_email || "Unknown"}
+</p>
+
+<p>
+<strong>Status:</strong>
+${app.status || "Pending"}
+</p>
+
+<button
+class="success"
+onclick="updateApplicationStatus(
+'${app.id}',
+'Accepted'
+)">
+
+Accept
+
+</button>
+
+<button
+class="danger"
+onclick="updateApplicationStatus(
+'${app.id}',
+'Rejected'
+)">
+
+Reject
+
+</button>
+
+`;
+
+
+list.appendChild(div);
+
+});
+
+});
+
+
+if(!found){
+
+list.textContent=
+"Abhi aapki jobs par koi applicant nahi hai.";
+
+}
+
+}
+
+
+/* UPDATE APPLICATION */
+
+async function updateApplicationStatus(
+applicationId,
+newStatus
+){
+
+const {data:userData} =
+await client.auth.getUser();
+
+
+if(!userData.user){
+
+showMessage(
+"Login required."
+);
+
+return;
+
+}
+
+
+const ownerEmail=
+userData.user.email;
+
+
+/* APPLICATION */
+
+const {data:application,error:applicationError} =
+await client
+.from("applications")
+.select("*")
+.eq("id",applicationId)
+.maybeSingle();
+
+
+if(applicationError){
+
+showMessage(
+"Application error: "+
+applicationError.message
+);
+
+return;
+
+}
+
+
+if(!application){
+
+showMessage(
+"Application not found."
+);
+
+return;
+
+}
+
+
+/* JOB */
+
+const {data:job,error:jobError} =
+await client
+.from("jobs")
+.select("*")
+.eq("id",application.job_id)
+.maybeSingle();
+
+
+if(jobError){
+
+showMessage(
+"Job error: "+
+jobError.message
+);
+
+return;
+
+}
+
+
+if(!job){
+
+showMessage(
+"Job not found."
+);
+
+return;
+
+}
+
+
+/* OWNER CHECK */
+
+if(job.owner_email !== ownerEmail){
+
+showMessage(
+"You are not the owner of this job."
+);
+
+return;
+
+}
+
+
+/* UPDATE */
+
+const {error:updateError} =
+await client
+.from("applications")
+.update({
+
+status:newStatus
+
+})
+.eq("id",applicationId);
+
+
+if(updateError){
+
+showMessage(
+"Status update error: "+
+updateError.message
+);
+
+return;
+
+}
+
+
+/* NOTIFICATION */
+
+const {error:notificationError} =
+await client
+.from("notifications")
+.insert([{
+
+user_email:
+application.applicant_email,
+
+message:
+"Your application for \""+
+(job.title || "a job")+
+"\" has been "+
+newStatus.toLowerCase()+
+".",
+
+is_read:false,
+
+job_id:String(job.id)
+
+}]);
+
+
+if(notificationError){
+
+showMessage(
+"Status updated, but notification error: "+
+notificationError.message
+);
+
+return;
+
+}
+
+
+showMessage(
+"Application status updated: "+
+newStatus+
+" 🔔"
+);
+
+
+await showApplicants();
+
+}
+
+
+/* LOGOUT */
+
+async function logout(){
+
+await client.auth.signOut();
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
